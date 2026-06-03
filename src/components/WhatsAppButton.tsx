@@ -1,7 +1,7 @@
 "use client";
 
 export default function WhatsAppButton() {
-  const whatsappUrl = "https://wa.me/919876543210?text=Hello%2C%20I%20would%20like%20to%20book%20a%20premium%20cab%20with%20Rajwadi%20Cab.";
+  const whatsappUrl = "https://wa.me/917874567111?text=Hello%2C%20I%20would%20like%20to%20book%20a%20premium%20cab%20with%20Rajwadi%20Cab.";
 
   return (
     <div className="fixed bottom-[28px] right-[28px] z-[300] flex items-center group">

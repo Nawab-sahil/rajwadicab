@@ -23,6 +23,7 @@ export default function Header() {
     { name: "About", href: "/about" },
     { name: "Services", href: "/services" },
     { name: "Tour Packages", href: "/tour-packages" },
+    { name: "Booking", href: "/booking" },
     { name: "Contact", href: "/contact" },
   ];
 

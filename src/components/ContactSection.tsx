@@ -20,9 +20,9 @@ export default function ContactSection() {
     {
       Icon: Phone,
       label: "Phone Support",
-      value: "+91 9876543210",
+      value: "+91 78745 67111",
       sub: "Available 24/7 for urgent bookings",
-      href: "tel:+919876543210"
+      href: "tel:+917874567111"
     },
     {
       Icon: Mail,

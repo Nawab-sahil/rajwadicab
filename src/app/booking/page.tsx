@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 
 const containerVariants = {
@@ -28,6 +29,22 @@ const itemVariants = {
 };
 
 export default function BookingPage() {
+  return (
+    <Suspense fallback={
+      <main className="min-h-screen bg-bg pt-28 pb-12 flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-10 h-10 border-2 border-gold border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+          <p className="font-sans text-xs text-text-3 uppercase tracking-wider">Loading Booking Desk...</p>
+        </div>
+      </main>
+    }>
+      <BookingContent />
+    </Suspense>
+  );
+}
+
+function BookingContent() {
+  const searchParams = useSearchParams();
   const [step, setStep] = useState(1);
   const [tripType, setTripType] = useState("one-way");
   const [from, setFrom] = useState("");
@@ -98,15 +115,44 @@ export default function BookingPage() {
     }
   ];
 
-  // Set default date/time on load
+  // Set default date/time on load and read search parameters
   useEffect(() => {
-    const today = new Date();
-    const yyyy = today.getFullYear();
-    const mm = String(today.getMonth() + 1).padStart(2, "0");
-    const dd = String(today.getDate() + 1).padStart(2, "0");
-    setPickupDate(`${yyyy}-${mm}-${dd}`);
-    setPickupTime("10:00");
-  }, []);
+    const fromParam = searchParams.get("from");
+    const toParam = searchParams.get("to");
+    const typeParam = searchParams.get("type");
+    const dateParam = searchParams.get("date");
+    const timeParam = searchParams.get("time");
+    const vehicleParam = searchParams.get("vehicle");
+    const packageParam = searchParams.get("package");
+
+    if (fromParam) setFrom(fromParam);
+    if (toParam) setTo(toParam);
+    if (typeParam && (typeParam === "one-way" || typeParam === "round-trip" || typeParam === "hourly")) {
+      setTripType(typeParam);
+    }
+    if (vehicleParam && (vehicleParam === "sedan" || vehicleParam === "suv" || vehicleParam === "luxury")) {
+      setSelectedVehicle(vehicleParam);
+    }
+    if (packageParam) {
+      setSpecialRequests(`Tour Package: ${packageParam}`);
+    }
+
+    if (dateParam) {
+      setPickupDate(dateParam);
+    } else {
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth() + 1).padStart(2, "0");
+      const dd = String(today.getDate() + 1).padStart(2, "0");
+      setPickupDate(`${yyyy}-${mm}-${dd}`);
+    }
+
+    if (timeParam) {
+      setPickupTime(timeParam);
+    } else {
+      setPickupTime("10:00");
+    }
+  }, [searchParams]);
 
   const calculateDistance = () => {
     if (!from || !to) return 150; // Mock base distance
