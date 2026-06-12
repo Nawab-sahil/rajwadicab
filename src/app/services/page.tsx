@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 
 const containerVariants = {
@@ -33,37 +34,43 @@ export default function ServicesPage() {
       title: "Local Taxi Service",
       icon: "ti-map-pin",
       desc: "Flexible intra-city bookings for full day or half day errands, business client transits, or local sightseeing.",
-      bullets: ["8 Hours / 80 Km Packages", "12 Hours / 120 Km Packages", "Immediate allocations and 24/7 dispatcher support"]
+      bullets: ["8 Hours / 80 Km Packages", "12 Hours / 120 Km Packages", "Immediate allocations and 24/7 dispatcher support"],
+      image: "/service-local-taxi.png"
     },
     {
       title: "Outstation Rides",
       icon: "ti-arrow-up-right",
-      desc: "One-way drop-offs or multi-day return journeys from Jamnagar, Ahmedabad, Rajkot to any town in Gujarat.",
-      bullets: ["Covering Dwarka, Somnath, Gir & Kutch", "Toll charges and driver allowances included", "Free cancellation up to 24 hours prior"]
+      desc: "One-way drop-offs or multi-day return journeys originating from Jamnagar to any town in Gujarat and neighboring states.",
+      bullets: ["Covering Dwarka, Somnath, Gir & Kutch", "Toll charges and driver allowances included", "Free cancellation up to 24 hours prior"],
+      image: "/service-outstation-rides.png"
     },
     {
       title: "Airport Transfers",
       icon: "ti-plane-departure",
-      desc: "Reliable airport drop-offs and passenger pickup solutions with flight tracking updates.",
-      bullets: ["Serving Ahmedabad & Rajkot airports", "Driver waits with flight greeting board", "Punctual arrivals or fare refund assurance"]
+      desc: "Reliable airport drop-offs and passenger pickup solutions from Jamnagar to regional airports.",
+      bullets: ["Serving Jamnagar, Rajkot & Ahmedabad airports", "Driver waits with flight greeting board", "Punctual arrivals or fare refund assurance"],
+      image: "/service-airport-transfers.png"
     },
     {
       title: "Corporate Delegations",
       icon: "ti-briefcase",
       desc: "Bespoke executive road travel for business summits, delegates, and monthly team travel contracts.",
-      bullets: ["Consolidated monthly billing cycles", "WiFi on-board executive luxury SUVs", "Dedicated corporate helpline line"]
+      bullets: ["Consolidated monthly billing cycles", "WiFi on-board executive luxury SUVs", "Dedicated corporate helpline line"],
+      image: "/service-corporate-delegations.png"
     },
     {
       title: "Wedding Protocols",
       icon: "ti-gift",
       desc: "Premium, spotless luxury fleets to transport brides, grooms, and esteemed guests in absolute comfort.",
-      bullets: ["Decorated luxury sedans on request", "Coordinated dispatchers for large guest lists", "Uniformed polite chauffeurs"]
+      bullets: ["Decorated luxury sedans on request", "Coordinated dispatchers for large guest lists", "Uniformed polite chauffeurs"],
+      image: "/service-wedding-protocols.png"
     },
     {
       title: "Heritage Tour Guides",
       icon: "ti-compass",
       desc: "Complete multi-day holiday itineraries led by experienced road chauffeurs who know Gujarat's culture.",
-      bullets: ["Saurashtra and Rann of Kutch specials", "Curated stops for heritage landmarks", "Drivers double as local shopping/food guides"]
+      bullets: ["Saurashtra and Rann of Kutch specials", "Curated stops for heritage landmarks", "Drivers double as local shopping/food guides"],
+      image: "/service-heritage-tours.png"
     }
   ];
 
@@ -119,7 +126,7 @@ export default function ServicesPage() {
             <span className="italic shimmer-text">Tailored for Every Need</span>
           </h1>
           <p className="font-sans text-xs sm:text-sm md:text-base text-text-2 max-w-xl mx-auto leading-relaxed font-light">
-            Whether it is a fast airport transfer, a multi-day heritage pilgrimage to Dwarka, or consolidated corporate logistics, we deliver transparently priced comfort.
+            Based in Jamnagar, we provide premium airport transfers, multi-day heritage pilgrimages to Dwarka & Somnath, and corporate travel contracts with transparent rates.
           </p>
           <div className="w-24 h-[1px] bg-gold/50 mx-auto mt-8" />
         </div>
@@ -141,14 +148,28 @@ export default function ServicesPage() {
             <motion.div
               key={idx}
               variants={itemVariants}
-              className="glass-card p-7 hover:border-gold/30 flex flex-col justify-between"
+              className="glass-card p-7 min-h-[360px] flex flex-col justify-between relative overflow-hidden group hover:border-gold/30"
             >
-              <div className="space-y-4">
+              {/* Background Image with Dark & Gold Gradients */}
+              <div className="absolute inset-0 z-0 overflow-hidden">
+                <Image
+                  src={cat.image}
+                  alt={cat.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110 brightness-[0.35] contrast-[0.9]"
+                />
+                {/* Overlay gradient to blend with luxury dark theme and gold accents */}
+                <div className="absolute inset-0 bg-gradient-to-t from-bg-1/95 via-bg-1/50 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-tr from-gold/5 via-transparent to-transparent opacity-60 mix-blend-color-dodge" />
+              </div>
+
+              <div className="space-y-4 relative z-10">
                 <div className="w-10 h-10 rounded-xl bg-gold-dim border border-gold-line flex items-center justify-center text-gold">
                   <i className={`ti ${cat.icon} text-lg animate-float`}></i>
                 </div>
                 <h3 className="font-serif text-lg font-semibold text-text">{cat.title}</h3>
-                <p className="font-sans text-xs text-text-3 leading-relaxed font-light">{cat.desc}</p>
+                <p className="font-sans text-xs text-text-2 leading-relaxed font-light">{cat.desc}</p>
                 
                 <ul className="space-y-2 pt-3 border-t border-gold-line/10">
                   {cat.bullets.map((b, bIdx) => (
@@ -160,7 +181,7 @@ export default function ServicesPage() {
                 </ul>
               </div>
 
-              <div className="pt-6 mt-6 border-t border-gold-line/5">
+              <div className="pt-6 mt-6 border-t border-gold-line/5 relative z-10">
                 <Link
                   href="/booking"
                   className="font-sans text-xs font-bold text-gold hover:text-gold-light uppercase tracking-widest flex items-center space-x-1.5 transition-colors interactive-link"

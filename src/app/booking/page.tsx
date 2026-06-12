@@ -4,30 +4,6 @@ import { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-      delayChildren: 0.05
-    }
-  }
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      type: "spring" as const,
-      stiffness: 80,
-      damping: 14
-    }
-  }
-};
-
 export default function BookingPage() {
   return (
     <Suspense fallback={
@@ -45,7 +21,6 @@ export default function BookingPage() {
 
 function BookingContent() {
   const searchParams = useSearchParams();
-  const [step, setStep] = useState(1);
   const [tripType, setTripType] = useState("one-way");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
@@ -60,8 +35,6 @@ function BookingContent() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
-  const [coupon, setCoupon] = useState("");
-  const [paymentMethod, setPaymentMethod] = useState("arrival");
   const [agreeTerms, setAgreeTerms] = useState(false);
 
   const [isBooked, setIsBooked] = useState(false);
@@ -71,7 +44,7 @@ function BookingContent() {
     {
       id: "sedan",
       name: "Standard Sedan",
-      desc: "Swift Dzire/Amaze",
+      desc: "Swift Dzire / Honda Amaze",
       rate: 12,
       features: ["AC", "Charging Ports", "4 Seats"],
       svg: (
@@ -86,7 +59,7 @@ function BookingContent() {
     {
       id: "suv",
       name: "Premium SUV",
-      desc: "Ertiga/XL6",
+      desc: "Ertiga / XL6",
       rate: 16,
       features: ["AC", "Charging Ports", "6 Seats", "Best Value"],
       svg: (
@@ -101,7 +74,7 @@ function BookingContent() {
     {
       id: "luxury",
       name: "Luxury Executive",
-      desc: "Innova Crysta/Hycross",
+      desc: "Innova Crysta / Hycross",
       rate: 22,
       features: ["AC", "WiFi Included", "VIP Captain Seats", "Luxury Accent"],
       svg: (
@@ -154,31 +127,7 @@ function BookingContent() {
     }
   }, [searchParams]);
 
-  const calculateDistance = () => {
-    if (!from || !to) return 150; // Mock base distance
-    const combinedLength = from.length + to.length;
-    return Math.max(50, Math.min(600, combinedLength * 12));
-  };
 
-  const getDistanceFare = () => {
-    const distance = calculateDistance();
-    const rate = vehicles.find((v) => v.id === selectedVehicle)?.rate || 12;
-    let baseMultiplier = tripType === "round-trip" ? 1.8 : 1.0;
-    if (tripType === "hourly") return 0; // Hourly doesn't charge per KM standard
-    return Math.round(distance * rate * baseMultiplier);
-  };
-
-  const getBaseFare = () => {
-    if (tripType === "hourly") return 1200; // Mock base hourly fare
-    return 299;
-  };
-
-  const getTotalFare = () => {
-    const base = getBaseFare();
-    const distanceFare = getDistanceFare();
-    const discount = coupon.toUpperCase() === "WELCOME10" ? (base + distanceFare) * 0.1 : 0;
-    return Math.max(0, Math.round(base + distanceFare - discount));
-  };
 
   const handleBooking = (e: React.FormEvent) => {
     e.preventDefault();
@@ -200,7 +149,7 @@ function BookingContent() {
     },
     {
       q: "Can I book for someone else?",
-      a: "Yes. Simply fill in their name and phone number on Step 3, and they will receive all driver allocation updates directly."
+      a: "Yes. Simply fill in their details in the form, and they will receive all driver allocation updates directly."
     }
   ];
 
@@ -211,53 +160,29 @@ function BookingContent() {
       <div className="max-w-[1160px] mx-auto px-5 md:px-10">
         
         {/* HERO HEADER */}
-        <div className="text-center max-w-xl mx-auto mb-16">
+        <div className="text-center max-w-xl mx-auto mb-12">
           <span className="eyebrow">Book Your Ride</span>
           <h1 className="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-text leading-tight mt-2">
             Fast. <span className="italic shimmer-text">Transparent.</span> Reliable.
           </h1>
           <p className="font-sans text-xs sm:text-sm text-text-2 font-light mt-3 leading-relaxed">
-            Fill in your details below. See the exact price before you confirm — no surprises.
+            Fill out the form below to book your ride instantly. See the exact fare on the side before confirming.
           </p>
         </div>
 
-        {/* 2-COLUMN LAYOUT */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        {/* CENTERED LAYOUT */}
+        <div className="max-w-3xl mx-auto">
           
-          {/* LEFT SIDE: MULTI-STEP BOOKING CARD */}
-          <div className="lg:col-span-8 glass-panel p-6 sm:p-8 relative overflow-hidden">
-            
-            {/* Progress indicators */}
-            <div className="flex items-center justify-between mb-8 pb-6 border-b border-gold-line/20">
-              {[
-                { label: "Journey Details", num: 1 },
-                { label: "Choose Vehicle", num: 2 },
-                { label: "Confirm Booking", num: 3 },
-              ].map((s) => (
-                <div key={s.num} className="flex items-center space-x-2">
-                  <div
-                    className={`w-7 h-7 rounded-full flex items-center justify-center font-mono text-[11px] font-bold transition-all ${
-                      step >= s.num
-                        ? "bg-gold text-bg shadow-lg shadow-gold/20"
-                        : "bg-bg-3 text-text-3 border border-gold-line/20"
-                    }`}
-                  >
-                    {step > s.num ? <i className="ti ti-check"></i> : s.num}
-                  </div>
-                  <span
-                    className={`font-sans text-[10px] font-semibold uppercase tracking-wider hidden sm:inline ${
-                      step === s.num ? "text-gold" : "text-text-3"
-                    }`}
-                  >
-                    {s.label}
-                  </span>
-                </div>
-              ))}
-            </div>
+          {/* ONE SIMPLE FORM */}
+          <div className="glass-panel p-6 sm:p-8 relative overflow-hidden">
+            <form onSubmit={handleBooking} className="space-y-8">
+              
+              {/* SECTION 1: JOURNEY DETAILS */}
+              <div className="space-y-5">
+                <h3 className="font-serif text-lg font-semibold text-gold pb-2 border-b border-gold-line/20 flex items-center">
+                  <i className="ti ti-route mr-2"></i> 1. Journey Details
+                </h3>
 
-            {/* STEP 1: JOURNEY DETAILS */}
-            {step === 1 && (
-              <div className="space-y-6">
                 <div>
                   <label className="font-sans text-[10px] uppercase tracking-widest text-text-2 block mb-2.5 font-medium">
                     Trip Type
@@ -292,6 +217,7 @@ function BookingContent() {
                     <div className="relative">
                       <input
                         type="text"
+                        required
                         value={from}
                         onChange={(e) => setFrom(e.target.value)}
                         placeholder="Enter city, area or hotel"
@@ -308,9 +234,10 @@ function BookingContent() {
                     <div className="relative">
                       <input
                         type="text"
+                        required={tripType !== "hourly"}
                         value={to}
                         onChange={(e) => setTo(e.target.value)}
-                        placeholder="Enter destination"
+                        placeholder={tripType === "hourly" ? "Not required for hourly packages" : "Enter destination"}
                         disabled={tripType === "hourly"}
                         className="w-full bg-bg-3 border border-gold-line/20 focus:border-gold rounded-lg py-3 pl-10 pr-4 text-xs text-text font-sans placeholder-text-3 focus:outline-none transition-colors disabled:opacity-40"
                       />
@@ -327,6 +254,7 @@ function BookingContent() {
                     <div className="relative">
                       <input
                         type="date"
+                        required
                         value={pickupDate}
                         onChange={(e) => setPickupDate(e.target.value)}
                         className="w-full bg-bg-3 border border-gold-line/20 focus:border-gold rounded-lg py-3 pl-10 pr-4 text-xs text-text font-sans focus:outline-none transition-colors"
@@ -342,6 +270,7 @@ function BookingContent() {
                     <div className="relative">
                       <input
                         type="time"
+                        required
                         value={pickupTime}
                         onChange={(e) => setPickupTime(e.target.value)}
                         className="w-full bg-bg-3 border border-gold-line/20 focus:border-gold rounded-lg py-3 pl-10 pr-4 text-xs text-text font-sans focus:outline-none transition-colors"
@@ -358,6 +287,7 @@ function BookingContent() {
                       <div className="relative">
                         <input
                           type="date"
+                          required={tripType === "round-trip"}
                           value={returnDate}
                           onChange={(e) => setReturnDate(e.target.value)}
                           className="w-full bg-bg-3 border border-gold-line/20 focus:border-gold rounded-lg py-3 pl-10 pr-4 text-xs text-text font-sans focus:outline-none transition-colors"
@@ -397,35 +327,25 @@ function BookingContent() {
                       value={specialRequests}
                       onChange={(e) => setSpecialRequests(e.target.value)}
                       placeholder="Wheelchair access, extra luggage room, flight connection number..."
-                      rows={3}
-                      className="w-full bg-bg-3 border border-gold-line/20 focus:border-gold rounded-lg py-3 px-4.5 text-xs text-text font-sans placeholder-text-3 focus:outline-none transition-colors resize-none"
+                      rows={2}
+                      className="w-full bg-bg-3 border border-gold-line/20 focus:border-gold rounded-lg py-3 px-4 text-xs text-text font-sans placeholder-text-3 focus:outline-none transition-colors resize-none"
                     />
                   </div>
                 </div>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (from) setStep(2);
-                  }}
-                  disabled={!from}
-                  className="w-full bg-gold hover:bg-gold-light text-bg font-sans font-bold py-3.5 rounded-lg flex items-center justify-center space-x-2 transition-all hover:scale-[1.01] disabled:opacity-40 disabled:pointer-events-none text-xs uppercase tracking-widest cursor-pointer shadow-lg shadow-gold/10"
-                >
-                  <span>Check Availability</span>
-                  <i className="ti ti-arrow-right text-sm"></i>
-                </button>
               </div>
-            )}
 
-            {/* STEP 2: CHOOSE VEHICLE */}
-            {step === 2 && (
-              <div className="space-y-6">
-                <div className="space-y-3.5">
+              {/* SECTION 2: CHOOSE VEHICLE */}
+              <div className="space-y-5">
+                <h3 className="font-serif text-lg font-semibold text-gold pb-2 border-b border-gold-line/20 flex items-center">
+                  <i className="ti ti-car mr-2"></i> 2. Choose Vehicle Class
+                </h3>
+
+                <div className="space-y-3">
                   {vehicles.map((v) => (
-                    <label
+                    <div
                       key={v.id}
                       onClick={() => setSelectedVehicle(v.id)}
-                      className={`flex flex-col sm:flex-row items-start sm:items-center justify-between p-5 rounded-xl border transition-all cursor-pointer select-none ${
+                      className={`flex flex-col sm:flex-row items-start sm:items-center justify-between p-4.5 rounded-xl border transition-all cursor-pointer select-none ${
                         selectedVehicle === v.id
                           ? "bg-gold-dim border-gold"
                           : "bg-bg-3 border-gold-line/20 hover:border-gold-line/50"
@@ -434,13 +354,13 @@ function BookingContent() {
                       <div className="flex items-center space-x-4">
                         <div className="shrink-0">{v.svg}</div>
                         <div>
-                          <div className="font-serif text-lg font-semibold text-text">{v.name}</div>
-                          <div className="font-sans text-[11px] text-text-3 mt-0.5">{v.desc}</div>
-                          <div className="flex flex-wrap gap-1.5 mt-2">
+                          <div className="font-serif text-base font-semibold text-text">{v.name}</div>
+                          <div className="font-sans text-[10px] text-text-3 mt-0.5">{v.desc}</div>
+                          <div className="flex flex-wrap gap-1 mt-1.5">
                             {v.features.map((feat) => (
                               <span
                                 key={feat}
-                                className={`text-[9px] font-sans font-medium uppercase px-2 py-0.5 rounded ${
+                                className={`text-[8px] font-sans font-medium uppercase px-2 py-0.5 rounded ${
                                   feat === "Best Value" || feat === "Luxury Accent"
                                     ? "bg-gold/20 text-gold border border-gold-line"
                                     : "bg-bg-2 text-text-2"
@@ -453,47 +373,31 @@ function BookingContent() {
                         </div>
                       </div>
                       
-                      <div className="flex items-center space-x-4 mt-4 sm:mt-0 self-end sm:self-center">
-                        <span className="font-mono text-base font-bold text-gold">
+                      <div className="flex items-center space-x-3.5 mt-3 sm:mt-0 self-end sm:self-center">
+                        <span className="font-mono text-xs font-bold text-gold">
                           ₹{v.rate}/km
                         </span>
                         <div
-                          className={`w-5 h-5 rounded-full border flex items-center justify-center ${
+                          className={`w-4 h-4 rounded-full border flex items-center justify-center ${
                             selectedVehicle === v.id ? "border-gold" : "border-gold-line/45"
                           }`}
                         >
                           {selectedVehicle === v.id && (
-                            <div className="w-2.5 h-2.5 rounded-full bg-gold animate-pulse" />
+                            <div className="w-2 h-2 rounded-full bg-gold" />
                           )}
                         </div>
                       </div>
-                    </label>
+                    </div>
                   ))}
                 </div>
-
-                <div className="flex space-x-4">
-                  <button
-                    type="button"
-                    onClick={() => setStep(1)}
-                    className="w-1/3 bg-transparent border border-gold-line hover:bg-gold-dim text-gold font-sans font-bold py-3.5 rounded-lg text-xs uppercase tracking-widest transition-colors cursor-pointer"
-                  >
-                    Back
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setStep(3)}
-                    className="w-2/3 bg-gold hover:bg-gold-light text-bg font-sans font-bold py-3.5 rounded-lg flex items-center justify-center space-x-2 transition-all hover:scale-[1.01] text-xs uppercase tracking-widest cursor-pointer shadow-lg shadow-gold/10"
-                  >
-                    <span>Continue to Confirm</span>
-                    <i className="ti ti-arrow-right text-sm"></i>
-                  </button>
-                </div>
               </div>
-            )}
 
-            {/* STEP 3: CONFIRM & PAY */}
-            {step === 3 && (
-              <form onSubmit={handleBooking} className="space-y-6">
+              {/* SECTION 3: CONTACT & CHAUFFEUR DETAILS */}
+              <div className="space-y-5">
+                <h3 className="font-serif text-lg font-semibold text-gold pb-2 border-b border-gold-line/20 flex items-center">
+                  <i className="ti ti-user mr-2"></i> 3. Chauffeur Contact Details
+                </h3>
+
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
                   <div>
                     <label className="font-sans text-[10px] uppercase tracking-widest text-text-2 block mb-2 font-medium">
@@ -537,69 +441,15 @@ function BookingContent() {
                     />
                   </div>
                 </div>
+              </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 items-end">
-                  <div className="sm:col-span-2">
-                    <label className="font-sans text-[10px] uppercase tracking-widest text-text-2 block mb-2 font-medium">
-                      Coupon Code
-                    </label>
-                    <input
-                      type="text"
-                      value={coupon}
-                      onChange={(e) => setCoupon(e.target.value)}
-                      placeholder="Enter promo code (e.g. WELCOME10)"
-                      className="w-full bg-bg-3 border border-gold-line/20 focus:border-gold rounded-lg py-3 px-4 text-xs text-text font-sans placeholder-text-3 focus:outline-none transition-colors"
-                    />
-                  </div>
-                  <button
-                    type="button"
-                    className="bg-bg-3 hover:bg-gold-dim border border-gold-line/20 hover:border-gold text-gold font-sans font-semibold py-3 rounded-lg text-xs uppercase tracking-widest transition-colors cursor-pointer"
-                  >
-                    Apply Coupon
-                  </button>
-                </div>
-
-                <div>
-                  <label className="font-sans text-[10px] uppercase tracking-widest text-text-2 block mb-3 font-medium">
-                    Payment Method
-                  </label>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div
-                      onClick={() => setPaymentMethod("arrival")}
-                      className={`p-4.5 rounded-xl border flex items-center space-x-3.5 cursor-pointer select-none transition-all ${
-                        paymentMethod === "arrival"
-                          ? "bg-gold-dim border-gold"
-                          : "bg-bg-3 border-gold-line/20 hover:border-gold-line/50"
-                      }`}
-                    >
-                      <i className="ti ti-cash text-2xl text-gold"></i>
-                      <div>
-                        <div className="font-sans text-xs font-semibold text-text">Pay on Arrival</div>
-                        <div className="font-sans text-[10px] text-text-3 mt-0.5">Pay driver after journey ends</div>
-                      </div>
-                    </div>
-
-                    <div
-                      onClick={() => setPaymentMethod("online")}
-                      className={`p-4.5 rounded-xl border flex items-center space-x-3.5 cursor-pointer select-none transition-all ${
-                        paymentMethod === "online"
-                          ? "bg-gold-dim border-gold"
-                          : "bg-bg-3 border-gold-line/20 hover:border-gold-line/50"
-                      }`}
-                    >
-                      <i className="ti ti-credit-card text-2xl text-gold"></i>
-                      <div>
-                        <div className="font-sans text-xs font-semibold text-text">Pay Online</div>
-                        <div className="font-sans text-[10px] text-text-3 mt-0.5">Credit/Debit Cards, UPI, NetBanking</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex items-start space-x-2.5 pt-2">
+              {/* SECTION 4: CONFIRMATION & TERMS */}
+              <div className="space-y-4 pt-2">
+                <div className="flex items-start space-x-2.5">
                   <input
                     type="checkbox"
                     id="terms"
+                    required
                     checked={agreeTerms}
                     onChange={(e) => setAgreeTerms(e.target.checked)}
                     className="mt-1 accent-gold cursor-pointer"
@@ -608,137 +458,38 @@ function BookingContent() {
                     I agree to the cancellation policy and terms of service. Free cancellation up to 24 hours before pickup.
                   </label>
                 </div>
+              </div>
 
-                <div className="flex space-x-4">
-                  <button
-                    type="button"
-                    onClick={() => setStep(2)}
-                    className="w-1/3 bg-transparent border border-gold-line hover:bg-gold-dim text-gold font-sans font-bold py-3.5 rounded-lg text-xs uppercase tracking-widest transition-colors cursor-pointer"
-                  >
-                    Back
-                  </button>
-                  <button
-                    type="submit"
-                    disabled={!agreeTerms}
-                    className="w-2/3 bg-gold hover:bg-gold-light text-bg font-sans font-bold py-3.5 rounded-lg flex items-center justify-center space-x-2 transition-all hover:scale-[1.01] disabled:opacity-40 disabled:pointer-events-none text-xs uppercase tracking-widest cursor-pointer shadow-lg shadow-gold/10"
-                  >
-                    <span>Confirm Booking</span>
-                    <i className="ti ti-shield-check text-sm"></i>
-                  </button>
+              {/* BOOK NOW BUTTON */}
+              <div className="pt-4">
+                <button
+                  type="submit"
+                  disabled={!agreeTerms}
+                  className="w-full bg-gold hover:bg-gold-light text-bg font-sans font-bold py-4 rounded-lg flex items-center justify-center space-x-2 transition-all hover:scale-[1.01] disabled:opacity-40 disabled:pointer-events-none text-xs uppercase tracking-widest cursor-pointer shadow-lg shadow-gold/10"
+                >
+                  <span>Book Now</span>
+                  <i className="ti ti-shield-check text-sm"></i>
+                </button>
+              </div>
+
+              {/* Trust Row */}
+              <div className="flex justify-center items-center space-x-8 pt-4 border-t border-gold-line/15 text-text-3 text-[9px] font-sans font-semibold uppercase tracking-wider">
+                <div className="flex items-center space-x-1.5">
+                  <i className="ti ti-lock text-gold"></i>
+                  <span>Secure Booking</span>
                 </div>
-
-                {/* Trust Row */}
-                <div className="flex justify-center items-center space-x-8 pt-4 border-t border-gold-line/15 text-text-3 text-[10px] font-sans font-semibold uppercase tracking-wider">
-                  <div className="flex items-center space-x-1.5">
-                    <i className="ti ti-lock text-gold"></i>
-                    <span>Secure Booking</span>
-                  </div>
-                  <div className="flex items-center space-x-1.5">
-                    <i className="ti ti-shield-check text-gold"></i>
-                    <span>Verified Drivers</span>
-                  </div>
-                  <div className="flex items-center space-x-1.5">
-                    <i className="ti ti-brand-whatsapp text-gold"></i>
-                    <span>Instant Confirmation</span>
-                  </div>
+                <div className="flex items-center space-x-1.5">
+                  <i className="ti ti-shield-check text-gold"></i>
+                  <span>Verified Drivers</span>
                 </div>
-              </form>
-            )}
-          </div>
-
-          {/* RIGHT SIDE: FARE SUMMARY SIDEBAR (STICKY) */}
-          <div className="lg:col-span-4 lg:sticky lg:top-20 space-y-6">
-            <div className="glass-panel p-6.5 relative overflow-hidden">
-              <h3 className="font-serif text-lg font-semibold text-text mb-4 pb-3.5 border-b border-gold-line/20 flex items-center justify-between">
-                <span>Your Fare Estimate</span>
-                <span className="font-sans text-[10px] text-gold uppercase tracking-widest font-semibold bg-gold-dim border border-gold-line/50 px-2 py-0.5 rounded">
-                  All-Inclusive
-                </span>
-              </h3>
-
-              <div className="space-y-4 font-sans text-xs">
-                {/* Journey Summary */}
-                <div className="space-y-2">
-                  <div className="text-[10px] uppercase tracking-wider text-text-3 font-semibold">Route</div>
-                  <div className="text-text font-medium flex items-center justify-between">
-                    <span>{from || "Departure City"}</span>
-                    {to && (
-                      <>
-                        <i className="ti ti-arrow-right text-gold mx-1.5"></i>
-                        <span>{to}</span>
-                      </>
-                    )}
-                  </div>
-                </div>
-
-                <div className="space-y-2 pt-2 border-t border-gold-line/10">
-                  <div className="text-[10px] uppercase tracking-wider text-text-3 font-semibold">Estimated Distance</div>
-                  <div className="text-text font-mono text-sm font-semibold">{calculateDistance()} KM</div>
-                </div>
-
-                <div className="space-y-2.5 pt-3 border-t border-gold-line/10 text-text-2">
-                  <div className="flex justify-between">
-                    <span>Base Booking Fee</span>
-                    <span className="font-mono text-text">₹{getBaseFare()}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>Distance Fare ({activeVehicle?.name || "Sedan"})</span>
-                    <span className="font-mono text-text">₹{getDistanceFare()}</span>
-                  </div>
-                  {coupon.toUpperCase() === "WELCOME10" && (
-                    <div className="flex justify-between text-success">
-                      <span>Promo Discount (WELCOME10)</span>
-                      <span className="font-mono">-₹{Math.round((getBaseFare() + getDistanceFare()) * 0.1)}</span>
-                    </div>
-                  )}
-                  <div className="flex justify-between">
-                    <span>Tolls & Taxes</span>
-                    <span className="text-gold font-medium uppercase text-[9px] tracking-wider bg-gold-dim border border-gold-line/40 px-1.5 py-0.2 rounded">Included</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>Driver Allowance</span>
-                    <span className="text-gold font-medium uppercase text-[9px] tracking-wider bg-gold-dim border border-gold-line/40 px-1.5 py-0.2 rounded">Included</span>
-                  </div>
-                </div>
-
-                {/* Total */}
-                <div className="border-t border-gold-line/30 pt-4 flex items-end justify-between">
-                  <span className="text-text-2 font-medium">Total Fare</span>
-                  <div className="text-right">
-                    <span className="font-mono text-2xl font-bold text-gold">
-                      ₹{getTotalFare().toLocaleString("en-IN")}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="bg-bg-3 border border-gold-line/10 rounded-lg p-3.5 text-[11px] text-text-3 font-light text-center leading-relaxed">
-                  Price is final — no extras at destination.
+                <div className="flex items-center space-x-1.5">
+                  <i className="ti ti-brand-whatsapp text-gold"></i>
+                  <span>Instant Confirmation</span>
                 </div>
               </div>
-            </div>
 
-            {/* Sidebar Trust Badges */}
-            <div className="grid grid-cols-2 gap-3.5">
-              {[
-                { icon: "ti-shield-check", title: "Verified Drivers" },
-                { icon: "ti-receipt", title: "No Hidden Charges" },
-                { icon: "ti-clock", title: "On-Time Guarantee" },
-                { icon: "ti-headset", title: "24/7 Support Desk" },
-              ].map((b, idx) => (
-                <div
-                  key={idx}
-                  className="glass-card p-3.5 flex items-center space-x-2.5"
-                >
-                  <i className={`ti ${b.icon} text-lg text-gold shrink-0`}></i>
-                  <span className="font-sans text-[11px] font-medium text-text-2 leading-tight">
-                    {b.title}
-                  </span>
-                </div>
-              ))}
-            </div>
-
+            </form>
           </div>
-
         </div>
 
         {/* BELOW FORM TRUST SECTION */}
@@ -746,7 +497,7 @@ function BookingContent() {
           {[
             { icon: "ti-calendar-check", title: "Free Cancellation", desc: "No charge up to 24h before trip" },
             { icon: "ti-shield-check", title: "Instant Confirmation", desc: "Get details via WhatsApp/SMS" },
-            { icon: "ti-wallet", title: "Cash or Online Payment", desc: "Pay driver directly or pre-pay online" },
+            { icon: "ti-wallet", title: "Cash Payment", desc: "Pay the fare directly to the driver after your journey" },
           ].map((item, idx) => (
             <div key={idx} className="flex items-start space-x-4">
               <div className="w-10 h-10 rounded-xl bg-gold-dim border border-gold-line flex items-center justify-center text-gold shrink-0">
@@ -830,10 +581,6 @@ function BookingContent() {
                 <div className="flex justify-between">
                   <span className="text-text-3">Vehicle Class:</span>
                   <span className="text-text font-medium">{activeVehicle?.name}</span>
-                </div>
-                <div className="flex justify-between border-t border-gold-line/10 pt-2.5">
-                  <span className="text-text-3 font-semibold">Total Inclusive Fare:</span>
-                  <span className="text-gold font-mono font-bold text-sm">₹{getTotalFare()}</span>
                 </div>
               </div>
 

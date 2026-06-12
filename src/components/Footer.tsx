@@ -111,6 +111,21 @@ export default function Footer() {
 
         </div>
 
+        {/* Developer Signature Block */}
+        <div className="pt-8 border-t border-gold-line/10 mt-10 text-center">
+          <span className="font-sans text-[9px] font-semibold tracking-[4px] uppercase text-text-3 block">
+            Designed & Developed By
+          </span>
+          <a
+            href="https://nawabsahil.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block font-serif text-2xl font-medium tracking-wide text-gold hover:text-gold-light mt-2 transition-all duration-300 hover:scale-[1.03]"
+          >
+            Nawab Sahil
+          </a>
+        </div>
+
         {/* Bottom Bar */}
         <div className="border-t border-gold-line/30 pt-6 flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
           {/* Copyright */}

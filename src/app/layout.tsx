@@ -25,9 +25,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Rajwadi Cab | Premium Taxi & Tour Booking Service in Gujarat",
-  description: "Experience Gujarat like royalty. Book premium taxis, outstation outlays, local tours, and airport transfers across Dwarka, Somnath, Gir Forest, and Statue of Unity with 24/7 support and transparent pricing.",
-  keywords: "Rajwadi Cab, Premium taxi booking Gujarat, Outstation cab Dwarka Somnath, Taxi service Ahmedabad, Luxury cab service Gujarat, Tourist taxi Gujarat, Somnath tour cab",
+  title: "Rajwadi Cab | Premium Cab Service in Jamnagar, Gujarat",
+  description: "Jamnagar's leading luxury taxi and tour booking service. Experience Gujarat like royalty. Book premium outstation taxis, local chauffeur rides, and airport transfers from Jamnagar to Dwarka, Somnath, Gir, and Ahmedabad.",
+  keywords: "Rajwadi Cab, Cab service in Jamnagar, Taxi in Jamnagar, Jamnagar outstation taxi, Jamnagar to Dwarka cab, Jamnagar to Somnath taxi, Premium taxi service Gujarat, Luxury taxi Jamnagar, Jamnagar car rental",
   authors: [{ name: "Rajwadi Cab Services" }],
 };
 

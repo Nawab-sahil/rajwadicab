@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 
 const containerVariants = {
@@ -42,9 +43,33 @@ export default function TourPackagesPage() {
 
   const packages = [
     {
+      title: "Udaipur Royal Escapade",
+      duration: "3 Days / 2 Nights",
+      image: "/udaipur_palace.png",
+      desc: "Cross the border into Rajasthan to experience the breathtaking City of Lakes. Includes luxury sightseeing at Lake Pichola and Sajjangarh Monsoon Palace.",
+      capacity: "Up to 7 Guests",
+      price: "₹16,999"
+    },
+    {
+      title: "Mumbai Skyline & Heritage",
+      duration: "4 Days / 3 Nights",
+      image: "/mumbai_gateway.png",
+      desc: "Premium transit to the financial capital. Experience the Gateway of India, Marine Drive sunsets, Bandra-Worli Sea Link, and luxury shopping hubs.",
+      capacity: "Up to 7 Guests",
+      price: "₹21,999"
+    },
+    {
+      title: "Goa Beachfront Retreat",
+      duration: "6 Days / 5 Nights",
+      image: "/goa_beach.png",
+      desc: "An epic road cruise from Gujarat to the beaches of Goa. Relax under the palms of Calangute, explore old Portuguese churches, and cruise on luxury yachts.",
+      capacity: "Up to 6 Guests",
+      price: "₹29,999"
+    },
+    {
       title: "Saurashtra Circuit Tour",
       duration: "4 Days / 3 Nights",
-      emoji: "🕌",
+      image: "/dwarka-temple.png",
       desc: "Our signature regional package. Covering Dwarka temple protocols, Bet Dwarka, Somnath temple, and local coastal sights.",
       capacity: "Up to 7 Guests",
       price: "₹14,999"
@@ -52,7 +77,7 @@ export default function TourPackagesPage() {
     {
       title: "Gir Safari Escape",
       duration: "3 Days / 2 Nights",
-      emoji: "🦁",
+      image: "/gir-national-park.png",
       desc: "Travel into the deep forests of Sasan Gir. Includes transfers to safari entry gates, Devalia park, and nearby Junagadh forts.",
       capacity: "Up to 6 Guests",
       price: "₹11,499"
@@ -60,7 +85,7 @@ export default function TourPackagesPage() {
     {
       title: "Statue of Unity Express",
       duration: "2 Days / 1 Night",
-      emoji: "🗽",
+      image: "/statue-of-unity.png",
       desc: "Fast, comfortable transit to the world's tallest statue. Includes laser show transfers, gallery visits, and return drop-off.",
       capacity: "Up to 7 Guests",
       price: "₹8,999"
@@ -68,26 +93,26 @@ export default function TourPackagesPage() {
     {
       title: "White Desert of Kutch Rann",
       duration: "5 Days / 4 Nights",
-      emoji: "⛺",
+      image: "/rann-of-kutch.png",
       desc: "Immersive desert experience. White Rann sunset, Kala Dungar peaks, Bhuj palace shopping, and local Kutch artisan stops.",
       capacity: "Up to 7 Guests",
       price: "₹19,499"
     },
     {
-      title: "Gujarat Spiritual Loop",
-      duration: "6 Days / 5 Nights",
-      emoji: "🌅",
-      desc: "Comprehensive pilgrimage loop covering Dwarka, Somnath, Nageshwar Jyotirlinga, Porbandar, and Akshardham Ahmedabad.",
+      title: "Ahmedabad Heritage Loop",
+      duration: "2 Days / 1 Night",
+      image: "/service-heritage-tours.png",
+      desc: "Explore India's first UNESCO World Heritage City. Covers Sabarmati Ashram, Adalaj Stepwell, Sidi Saiyyed Mosque, and the heritage old city.",
       capacity: "Up to 7 Guests",
-      price: "₹22,999"
+      price: "₹6,999"
     },
     {
-      title: "Royal Heritage Getaway",
-      duration: "4 Days / 3 Nights",
-      emoji: "🏰",
-      desc: "Explore historic palaces and stepwells. Covering Laxmi Vilas Palace Vadodara, Adalaj Stepwell, and Sun Temple Modhera.",
+      title: "Diu Island Coastal Escape",
+      duration: "3 Days / 2 Nights",
+      image: "/diu_island.png",
+      desc: "Scenic coastal retreat to Diu. Relax on Nagoa Beach, explore the historic Portuguese Diu Fort, and enjoy premium seaside hospitality.",
       capacity: "Up to 6 Guests",
-      price: "₹15,499"
+      price: "₹12,499"
     }
   ];
 
@@ -98,7 +123,7 @@ export default function TourPackagesPage() {
     { day: "Day 4", title: "Junagadh Sights & Return Drop", detail: "Morning visit to Somnath beach. Drive back via Junagadh (Uparkot Fort, Mahabat Maqbara). Return drop to Rajkot or Jamnagar airport." }
   ];
 
-  const destinationsList = ["Dwarka", "Somnath", "Gir Safari", "Statue of Unity", "Rann of Kutch", "Diabetic Coast", "Junagadh", "Vadodara"];
+  const destinationsList = ["Dwarka", "Somnath", "Gir Safari", "Statue of Unity", "Rann of Kutch", "Ahmedabad", "Diu", "Udaipur", "Goa", "Mumbai"];
 
   const toggleDestination = (dest: string) => {
     if (destinationsSelected.includes(dest)) {
@@ -155,27 +180,40 @@ export default function TourPackagesPage() {
             <motion.div
               key={idx}
               variants={itemVariants}
-              className="glass-card p-6.5 hover:border-gold/30 flex flex-col justify-between"
+              className="glass-card p-6.5 min-h-[380px] flex flex-col justify-between relative overflow-hidden group hover:border-gold/30"
             >
-              <div className="space-y-4">
+              {/* Background Image with Dark & Gold Gradients */}
+              <div className="absolute inset-0 z-0 overflow-hidden">
+                <Image
+                  src={pkg.image}
+                  alt={pkg.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110 brightness-[0.32] contrast-[0.9]"
+                />
+                {/* Overlay gradient to blend with luxury dark theme and gold accents */}
+                <div className="absolute inset-0 bg-gradient-to-t from-bg-1/95 via-bg-1/50 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-tr from-gold/5 via-transparent to-transparent opacity-60 mix-blend-color-dodge" />
+              </div>
+
+              <div className="space-y-4 relative z-10">
                 <div className="flex items-center justify-between">
-                  <span className="text-3xl filter saturate-75">{pkg.emoji}</span>
                   <span className="font-mono text-[9px] font-bold text-gold bg-gold-dim border border-gold-line/60 px-2 py-0.5 rounded uppercase tracking-wider">
                     {pkg.duration}
                   </span>
                 </div>
                 
                 <h3 className="font-serif text-lg font-semibold text-text">{pkg.title}</h3>
-                <p className="font-sans text-xs text-text-3 leading-relaxed font-light">{pkg.desc}</p>
+                <p className="font-sans text-xs text-text-2 leading-relaxed font-light">{pkg.desc}</p>
                 <div className="font-sans text-[10px] text-text-2 font-semibold flex items-center space-x-1">
                   <i className="ti ti-users text-gold text-sm mr-1"></i>
                   <span>Capacity: {pkg.capacity}</span>
                 </div>
               </div>
 
-              <div className="pt-5.5 mt-6 border-t border-gold-line/10 flex items-center justify-between">
+              <div className="pt-5.5 mt-6 border-t border-gold-line/10 flex items-center justify-between relative z-10">
                 <div>
-                  <span className="font-sans text-[8px] text-text-3 block uppercase tracking-wider">Price Starts</span>
+                  <span className="font-sans text-[8px] text-text-2 block uppercase tracking-wider">Price Starts</span>
                   <span className="font-mono text-base font-bold text-gold">{pkg.price}</span>
                 </div>
                 <Link

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -80,11 +81,11 @@ export default function HomePage() {
 
   const routes = [
     { from: "Jamnagar", to: "Dwarka", dist: "117 km", time: "2h 15m", price: "₹1,299" },
-    { from: "Jamnagar", to: "Gir", dist: "180 km", time: "3h 15m", price: "₹1,799" },
     { from: "Jamnagar", to: "Somnath", dist: "187 km", time: "3h 30m", price: "₹1,899" },
-    { from: "Ahmedabad", to: "Statue of Unity", dist: "200 km", time: "3h 45m", price: "₹2,099" },
-    { from: "Ahmedabad", to: "Rann of Kutch", dist: "340 km", time: "5h 30m", price: "₹3,299" },
-    { from: "Rajkot", to: "Vadodara", dist: "232 km", time: "4h 00m", price: "₹2,499" }
+    { from: "Jamnagar", to: "Sasan Gir", dist: "180 km", time: "3h 15m", price: "₹1,799" },
+    { from: "Jamnagar", to: "Rajkot", dist: "90 km", time: "1h 45m", price: "₹999" },
+    { from: "Jamnagar", to: "Ahmedabad", dist: "310 km", time: "5h 15m", price: "₹2,999" },
+    { from: "Jamnagar", to: "Statue of Unity", dist: "410 km", time: "7h 30m", price: "₹3,999" }
   ];
 
   const fleet = [
@@ -96,14 +97,7 @@ export default function HomePage() {
       models: "Swift Dzire / Amaze",
       rate: "₹12/km",
       features: ["4 Seats", "Climate Control AC", "Mobile Charging Ports"],
-      svg: (
-        <svg viewBox="0 0 88 44" fill="none" className="w-[110px] h-14" xmlns="http://www.w3.org/2000/svg">
-          <path d="M8 30h72M12 30l6-12h36l8 12" stroke="#C9A96E" strokeWidth="2" strokeLinecap="round"/>
-          <path d="M18 18h4l2-6h20l4 6h4" stroke="#C9A96E" strokeWidth="1.5" strokeLinecap="round"/>
-          <circle cx="22" cy="32" r="5" stroke="#C9A96E" strokeWidth="2"/>
-          <circle cx="66" cy="32" r="5" stroke="#C9A96E" strokeWidth="2"/>
-        </svg>
-      )
+      image: "/standard-sedan-white.png"
     },
     {
       id: "suv",
@@ -113,14 +107,7 @@ export default function HomePage() {
       models: "Ertiga / XL6",
       rate: "₹16/km",
       features: ["6 Seats", "Dual Zone AC", "Extended Luggage Space"],
-      svg: (
-        <svg viewBox="0 0 88 44" fill="none" className="w-[110px] h-14" xmlns="http://www.w3.org/2000/svg">
-          <path d="M6 30h76M10 30l4-15h42l6 15" stroke="#C9A96E" strokeWidth="2" strokeLinecap="round"/>
-          <path d="M16 15h6l3-8h26l3 8h6" stroke="#C9A96E" strokeWidth="1.5" strokeLinecap="round"/>
-          <circle cx="20" cy="32" r="5" stroke="#C9A96E" strokeWidth="2"/>
-          <circle cx="68" cy="32" r="5" stroke="#C9A96E" strokeWidth="2"/>
-        </svg>
-      )
+      image: "/premium-suv-white.png"
     },
     {
       id: "luxury",
@@ -130,23 +117,16 @@ export default function HomePage() {
       models: "Innova Crysta / Hycross",
       rate: "₹22/km",
       features: ["7 Seats", "WiFi Onboard", "VIP Captain Recliners"],
-      svg: (
-        <svg viewBox="0 0 88 44" fill="none" className="w-[110px] h-14" xmlns="http://www.w3.org/2000/svg">
-          <path d="M4 28h80M8 28l6-13h46l8 13" stroke="#C9A96E" strokeWidth="2" strokeLinecap="round"/>
-          <path d="M14 15h8l2-7h28l2 7h8" stroke="#C9A96E" strokeWidth="1.5" strokeLinecap="round"/>
-          <circle cx="18" cy="30" r="5" stroke="#C9A96E" strokeWidth="2"/>
-          <circle cx="70" cy="30" r="5" stroke="#C9A96E" strokeWidth="2"/>
-        </svg>
-      )
+      image: "/luxury-executive-white.png"
     }
   ];
 
   const destinations = [
-    { name: "Dwarka Temple", category: "Spiritual", dist: "117 km", time: "2.5h", emoji: "🕌", span: true },
-    { name: "Gir National Park", category: "Wildlife", dist: "180 km", time: "3.5h", emoji: "🦁", span: false },
-    { name: "Statue of Unity", category: "Landmark", dist: "200 km", time: "3.8h", emoji: "🗽", span: false },
-    { name: "Somnath Temple", category: "Spiritual", dist: "187 km", time: "3.5h", emoji: "🌅", span: false },
-    { name: "Rann of Kutch", category: "Desert", dist: "340 km", time: "5.5h", emoji: "⛺", span: false }
+    { name: "Dwarka Temple", category: "Spiritual", dist: "117 km", time: "2.5h", image: "/dwarka-temple.png", span: true },
+    { name: "Gir National Park", category: "Wildlife", dist: "180 km", time: "3.5h", image: "/gir-national-park.png", span: false },
+    { name: "Statue of Unity", category: "Landmark", dist: "200 km", time: "3.8h", image: "/statue-of-unity.png", span: false },
+    { name: "Somnath Temple", category: "Spiritual", dist: "187 km", time: "3.5h", image: "/somnath-temple.png", span: false },
+    { name: "Rann of Kutch", category: "Desert", dist: "340 km", time: "5.5h", image: "/rann-of-kutch.png", span: false }
   ];
 
   const whyUs = [
@@ -192,11 +172,11 @@ export default function HomePage() {
 
   return (
     <div className="flex flex-col w-full overflow-hidden bg-bg">
-      
+
       {/* 1. HERO SECTION (100vh, split layout on desktop) */}
       <section className="relative min-h-[calc(100vh-64px)] lg:h-[calc(100vh-64px)] flex items-center justify-center pt-24 pb-20 px-5 md:px-10 overflow-hidden radial-glow-hero">
         <div className="max-w-[1160px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center relative z-10">
-          
+
           {/* Left Side Content */}
           <motion.div
             initial={{ opacity: 0, x: -40 }}
@@ -214,13 +194,13 @@ export default function HomePage() {
 
             {/* Title H1 */}
             <h1 className="font-serif text-5xl sm:text-6xl md:text-[76px] font-semibold tracking-tight text-text leading-[1.08] lg:max-w-xl">
-              Travel Gujarat <br />
-              in <span className="italic shimmer-text">Royal</span> Comfort
+              Premium Taxis <br />
+              From <span className="italic shimmer-text">Jamnagar</span>
             </h1>
 
             {/* Body copy */}
             <p className="font-sans text-sm sm:text-base text-text-2 max-w-lg leading-relaxed font-light">
-              Handpicked vehicles, police-verified drivers, and transparent pricing. From Dwarka to Somnath, Gir to Statue of Unity — we know every road.
+              Jamnagar&apos;s leading chauffeur service for outstation travel, temple tours, and local transits. Experience Gujarat like royalty in clean, premium white vehicles.
             </p>
 
             {/* Buttons */}
@@ -295,11 +275,10 @@ export default function HomePage() {
                     key={type.id}
                     type="button"
                     onClick={() => setTripType(type.id)}
-                    className={`py-1.5 px-2 rounded-md text-[11px] font-sans font-medium transition-all ${
-                      tripType === type.id
-                        ? "bg-gold text-bg shadow-md font-semibold"
-                        : "text-text-2 hover:text-text"
-                    }`}
+                    className={`py-1.5 px-2 rounded-md text-[11px] font-sans font-medium transition-all ${tripType === type.id
+                      ? "bg-gold text-bg shadow-md font-semibold"
+                      : "text-text-2 hover:text-text"
+                      }`}
                   >
                     {type.label}
                   </button>
@@ -431,7 +410,7 @@ export default function HomePage() {
       {/* 3. ROUTES SECTION */}
       <section id="routes" className="py-24 sm:py-32 bg-bg-1">
         <div className="max-w-[1160px] mx-auto px-5 md:px-10">
-          
+
           <div className="text-center max-w-xl mx-auto mb-16">
             <span className="eyebrow">Flat Rate Trips</span>
             <h2 className="sec-h2">Popular Regional Routes</h2>
@@ -487,7 +466,7 @@ export default function HomePage() {
       {/* 4. FLEET SECTION */}
       <section id="fleet" className="py-24 sm:py-32 bg-bg">
         <div className="max-w-[1160px] mx-auto px-5 md:px-10">
-          
+
           <div className="text-center max-w-xl mx-auto mb-16">
             <span className="eyebrow">Luxury Garages</span>
             <h2 className="sec-h2">Meticulously Maintained Fleet</h2>
@@ -507,12 +486,16 @@ export default function HomePage() {
                 className="glass-card flex flex-col justify-between"
               >
                 <div>
-                  {/* SVG Silhouette Area */}
-                  <div className="h-[150px] bg-gradient-to-b from-bg-2 to-bg-3 relative flex items-center justify-center border-b border-gold-line/10">
-                    <div className="scale-105 transition-transform duration-500 hover:scale-115">
-                      {car.svg}
-                    </div>
-                    <span className="absolute top-4 right-4 font-mono text-[9px] font-bold text-gold bg-bg-2/90 border border-gold-line/50 px-2 py-0.5 rounded uppercase tracking-wider">
+                  {/* Real Image Area */}
+                  <div className="h-[180px] relative w-full overflow-hidden bg-bg-3 border-b border-gold-line/10">
+                    <Image
+                      src={car.image}
+                      alt={car.name}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover object-center transition-transform duration-700 hover:scale-110"
+                    />
+                    <span className="absolute top-4 right-4 z-10 font-mono text-[9px] font-bold text-gold bg-bg-2/90 border border-gold-line/50 px-2 py-0.5 rounded uppercase tracking-wider">
                       {car.badge}
                     </span>
                   </div>
@@ -560,6 +543,18 @@ export default function HomePage() {
               </motion.div>
             ))}
           </motion.div>
+
+          {/* Centered Explore Fleet Button */}
+          <div className="flex justify-center mt-12">
+            <Link
+              href="/fleet"
+              className="premium-btn-outline !py-3 !px-8 text-xs uppercase tracking-wider flex items-center gap-2 group hover:border-gold hover:text-gold transition-colors"
+            >
+              <span>Explore Fleet</span>
+              <i className="ti ti-arrow-right group-hover:translate-x-1 transition-transform"></i>
+            </Link>
+          </div>
+
         </div>
       </section>
 
@@ -569,7 +564,7 @@ export default function HomePage() {
       {/* 5. DESTINATIONS SECTION */}
       <section className="py-24 sm:py-32 bg-bg-1">
         <div className="max-w-[1160px] mx-auto px-5 md:px-10">
-          
+
           <div className="text-center max-w-xl mx-auto mb-16">
             <span className="eyebrow">Heritage Hubs</span>
             <h2 className="sec-h2">Gujarat Destinations</h2>
@@ -587,29 +582,34 @@ export default function HomePage() {
               <motion.div
                 key={idx}
                 variants={itemVariants}
-                className={`glass-card p-7 min-h-[220px] flex flex-col justify-between relative overflow-hidden group ${
-                  dest.span ? "lg:col-span-2 lg:row-span-2 lg:min-h-[460px] justify-center space-y-6" : ""
-                }`}
+                className={`glass-card p-7 min-h-[220px] flex flex-col justify-between relative overflow-hidden group ${dest.span ? "lg:col-span-2 lg:row-span-2 lg:min-h-[460px] justify-center space-y-6" : ""
+                  }`}
               >
-                {/* Large low-opacity background emoji */}
-                <span className={`absolute right-4 bottom-4 select-none pointer-events-none transition-transform duration-700 group-hover:scale-125 ${
-                  dest.span ? "text-[12rem] opacity-[0.12] group-hover:rotate-6" : "text-8xl opacity-[0.05] group-hover:rotate-6"
-                }`}>
-                  {dest.emoji}
-                </span>
+                {/* Background Image with Dark & Gold Gradients */}
+                <div className="absolute inset-0 z-0 overflow-hidden">
+                  <Image
+                    src={dest.image}
+                    alt={dest.name}
+                    fill
+                    sizes={dest.span ? "(max-width: 1024px) 100vw, 66vw" : "(max-width: 1024px) 100vw, 33vw"}
+                    className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110 brightness-40 contrast-[0.95]"
+                  />
+                  {/* Overlay gradient to blend with luxury dark theme and gold accents */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-bg-1/95 via-bg-1/40 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-tr from-gold/5 via-transparent to-transparent opacity-60 mix-blend-color-dodge" />
+                </div>
 
                 <div className="space-y-4 relative z-10">
                   <span className="font-sans text-[9px] font-bold text-gold bg-gold-dim border border-gold-line/60 px-3 py-1 rounded uppercase tracking-widest w-fit block">
                     {dest.category}
                   </span>
-                  
-                  <h3 className={`font-serif font-semibold text-text ${
-                    dest.span ? "text-3xl sm:text-4.5xl leading-tight" : "text-xl"
-                  }`}>
+
+                  <h3 className={`font-serif font-semibold text-text ${dest.span ? "text-3xl sm:text-4.5xl leading-tight" : "text-xl"
+                    }`}>
                     {dest.name}
                   </h3>
 
-                  <div className="font-sans text-xs text-text-3 font-semibold flex items-center space-x-4 pt-1">
+                  <div className="font-sans text-xs text-text-2 font-semibold flex items-center space-x-4 pt-1">
                     <span className="flex items-center space-x-1.5">
                       <i className="ti ti-road text-gold"></i>
                       <span>{dest.dist}</span>
@@ -643,7 +643,7 @@ export default function HomePage() {
       {/* 6. WHY US SECTION */}
       <section className="py-24 sm:py-32 bg-bg">
         <div className="max-w-[1160px] mx-auto px-5 md:px-10">
-          
+
           <div className="text-center max-w-xl mx-auto mb-16">
             <span className="eyebrow">Excellence Rules</span>
             <h2 className="sec-h2">Why Choose Rajwadi</h2>
@@ -665,7 +665,7 @@ export default function HomePage() {
               >
                 {/* Hover top border reveal gold */}
                 <div className="absolute top-0 left-0 right-0 h-[2px] bg-transparent group-hover:bg-gold transition-colors duration-300" />
-                
+
                 <div className="space-y-4">
                   <div className="flex justify-between items-center">
                     <div className="w-10 h-10 rounded-xl bg-gold-dim border border-gold-line flex items-center justify-center text-gold">
@@ -696,7 +696,7 @@ export default function HomePage() {
       {/* 7. TESTIMONIALS SECTION */}
       <section className="py-24 sm:py-32 bg-bg-1">
         <div className="max-w-[1160px] mx-auto px-5 md:px-10">
-          
+
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 mb-16 items-center">
             {/* Rating row left */}
             <div className="lg:col-span-5 flex flex-col space-y-2.5 text-left">
@@ -715,7 +715,7 @@ export default function HomePage() {
                 </div>
               </div>
             </div>
-            
+
             <div className="lg:col-span-7 font-sans text-xs sm:text-sm text-text-2 leading-relaxed font-light">
               We benchmark our chauffeur standards against global hospitality guidelines. Every review is tracked by our operations panel to incentivize excellence.
             </div>
@@ -789,9 +789,8 @@ export default function HomePage() {
                 className="w-full flex items-center justify-between p-5 text-left font-sans text-xs sm:text-sm font-semibold text-text hover:text-gold transition-colors focus:outline-none"
               >
                 <span>{faq.q}</span>
-                <i className={`ti ti-chevron-down text-lg transition-transform duration-300 ${
-                  activeFaq === idx ? "rotate-180 text-gold" : "text-text-3"
-                }`}></i>
+                <i className={`ti ti-chevron-down text-lg transition-transform duration-300 ${activeFaq === idx ? "rotate-180 text-gold" : "text-text-3"
+                  }`}></i>
               </button>
               <AnimatePresence initial={false}>
                 {activeFaq === idx && (
@@ -816,9 +815,9 @@ export default function HomePage() {
       {/* 9. CONTACT SECTION */}
       <section className="py-24 sm:py-32 bg-bg-1">
         <div className="max-w-[1160px] mx-auto px-5 md:px-10">
-          
+
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            
+
             {/* Left side: contact method cards */}
             <div className="lg:col-span-5 space-y-6">
               <div className="space-y-2">
