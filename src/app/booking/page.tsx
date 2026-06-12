@@ -43,9 +43,9 @@ function BookingContent() {
   const vehicles = [
     {
       id: "sedan",
-      name: "Standard Sedan",
-      desc: "Swift Dzire / Honda Amaze",
-      rate: 12,
+      name: "Sedan Swift",
+      desc: "Swift / Dzire / Amaze",
+      rate: 11,
       features: ["AC", "Charging Ports", "4 Seats"],
       svg: (
         <svg viewBox="0 0 88 44" fill="none" className="w-16 h-8" xmlns="http://www.w3.org/2000/svg">
@@ -58,9 +58,9 @@ function BookingContent() {
     },
     {
       id: "suv",
-      name: "Premium SUV",
+      name: "SUV Ertiga",
       desc: "Ertiga / XL6",
-      rate: 16,
+      rate: 13,
       features: ["AC", "Charging Ports", "6 Seats", "Best Value"],
       svg: (
         <svg viewBox="0 0 88 44" fill="none" className="w-16 h-8" xmlns="http://www.w3.org/2000/svg">
@@ -73,16 +73,76 @@ function BookingContent() {
     },
     {
       id: "luxury",
-      name: "Luxury Executive",
+      name: "Premium SUV Innova",
       desc: "Innova Crysta / Hycross",
-      rate: 22,
-      features: ["AC", "WiFi Included", "VIP Captain Seats", "Luxury Accent"],
+      rate: 20,
+      features: ["AC", "WiFi Onboard", "VIP Captain Seats", "Premium Comfort"],
       svg: (
         <svg viewBox="0 0 88 44" fill="none" className="w-16 h-8" xmlns="http://www.w3.org/2000/svg">
           <path d="M4 28h80M8 28l6-13h46l8 13" stroke="#C9A96E" strokeWidth="2" strokeLinecap="round"/>
           <path d="M14 15h8l2-7h28l2 7h8" stroke="#C9A96E" strokeWidth="1.5" strokeLinecap="round"/>
           <circle cx="18" cy="30" r="5" stroke="#C9A96E" strokeWidth="2"/>
           <circle cx="70" cy="30" r="5" stroke="#C9A96E" strokeWidth="2"/>
+        </svg>
+      )
+    },
+    {
+      id: "tempo-traveller",
+      name: "Tempo Traveller",
+      desc: "Force Traveller Luxury",
+      rate: 28,
+      features: ["15 Seats", "Group Entertainment", "Large Luggage Bay"],
+      svg: (
+        <svg viewBox="0 0 88 44" fill="none" className="w-16 h-8" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 30h80M8 30l2-18h58l4 18" stroke="#C9A96E" strokeWidth="2" strokeLinecap="round"/>
+          <path d="M10 12h12v8H10zM26 12h14v8H26zM44 12h20v8H44z" stroke="#C9A96E" strokeWidth="1.5" strokeLinecap="round"/>
+          <circle cx="20" cy="32" r="5" stroke="#C9A96E" strokeWidth="2"/>
+          <circle cx="68" cy="32" r="5" stroke="#C9A96E" strokeWidth="2"/>
+        </svg>
+      )
+    },
+    {
+      id: "urbania",
+      name: "Force Urbania",
+      desc: "Luxury Force Urbania",
+      rate: 35,
+      features: ["17 Seats", "Plush Recliners", "VIP Group Travel"],
+      svg: (
+        <svg viewBox="0 0 88 44" fill="none" className="w-16 h-8" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 30h80M8 30l2-18h58l4 18" stroke="#C9A96E" strokeWidth="2" strokeLinecap="round"/>
+          <path d="M10 12h12v8H10zM26 12h14v8H26zM44 12h20v8H44z" stroke="#C9A96E" strokeWidth="1.5" strokeLinecap="round"/>
+          <circle cx="20" cy="32" r="5" stroke="#C9A96E" strokeWidth="2"/>
+          <circle cx="68" cy="32" r="5" stroke="#C9A96E" strokeWidth="2"/>
+        </svg>
+      )
+    },
+    {
+      id: "minibus",
+      name: "Luxury Minibus",
+      desc: "25-32 Seater Luxury Minibus",
+      rate: 45,
+      features: ["32 Seats", "Fully AC", "PA/Media System"],
+      svg: (
+        <svg viewBox="0 0 88 44" fill="none" className="w-16 h-8" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2 32h84M4 32V10h80v22" stroke="#C9A96E" strokeWidth="2" strokeLinecap="round"/>
+          <path d="M8 10v12h12V10M24 10v12h12V10M40 10v12h12V10M56 10v12h12V10M72 10v12h8V10" stroke="#C9A96E" strokeWidth="1.5" strokeLinecap="round"/>
+          <circle cx="16" cy="34" r="5" stroke="#C9A96E" strokeWidth="2"/>
+          <circle cx="72" cy="34" r="5" stroke="#C9A96E" strokeWidth="2"/>
+        </svg>
+      )
+    },
+    {
+      id: "bus-56",
+      name: "Premium Bus (56 Seat)",
+      desc: "56 Seater Luxury Volvo Coach",
+      rate: 55,
+      features: ["56 Seats", "Air Suspension", "Massive Luggage Space"],
+      svg: (
+        <svg viewBox="0 0 88 44" fill="none" className="w-16 h-8" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2 32h84M4 32V10h80v22" stroke="#C9A96E" strokeWidth="2" strokeLinecap="round"/>
+          <path d="M8 10v12h12V10M24 10v12h12V10M40 10v12h12V10M56 10v12h12V10M72 10v12h8V10" stroke="#C9A96E" strokeWidth="1.5" strokeLinecap="round"/>
+          <circle cx="16" cy="34" r="5" stroke="#C9A96E" strokeWidth="2"/>
+          <circle cx="72" cy="34" r="5" stroke="#C9A96E" strokeWidth="2"/>
         </svg>
       )
     }
@@ -103,7 +163,7 @@ function BookingContent() {
     if (typeParam && (typeParam === "one-way" || typeParam === "round-trip" || typeParam === "hourly")) {
       setTripType(typeParam);
     }
-    if (vehicleParam && (vehicleParam === "sedan" || vehicleParam === "suv" || vehicleParam === "luxury")) {
+    if (vehicleParam && ["sedan", "suv", "luxury", "tempo-traveller", "urbania", "minibus", "bus-56"].includes(vehicleParam)) {
       setSelectedVehicle(vehicleParam);
     }
     if (packageParam) {
@@ -422,7 +482,7 @@ function BookingContent() {
                       required
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      placeholder="e.g. +91 98765 43210"
+                      placeholder="e.g. +91 78745 67111"
                       className="w-full bg-bg-3 border border-gold-line/20 focus:border-gold rounded-lg py-3 px-4 text-xs text-text font-sans placeholder-text-3 focus:outline-none transition-colors"
                     />
                   </div>
@@ -586,7 +646,7 @@ function BookingContent() {
 
               <div className="flex flex-col space-y-3">
                 <a
-                  href={`https://wa.me/919876543210?text=Hello%20Rajwadi%20Cab!%20I%20just%20placed%20a%20booking.%20Ref%3A%20${bookingId}%2C%20From%3A%20${from}%20To%3A%20${to}%20on%20${pickupDate}.`}
+                  href={`https://wa.me/917874567111?text=Hello%20Rajwadi%20Cab!%20I%20just%20placed%20a%20booking.%20Ref%3A%20${bookingId}%2C%20From%3A%20${from}%20To%3A%20${to}%20on%20${pickupDate}.`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="premium-btn-primary w-full text-center flex items-center justify-center space-x-2 shine-button bg-[#25D366] hover:bg-[#20ba5a] text-white shadow-none"

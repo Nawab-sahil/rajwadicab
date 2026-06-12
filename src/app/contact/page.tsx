@@ -44,14 +44,14 @@ export default function ContactPage() {
     {
       icon: "ti-phone",
       title: "Chauffeur Dispatch Central",
-      val: "+91 98765 43210",
+      val: "+91 78745 67111",
       desc: "For immediate cab requests, airport pick-ups, or driver location status.",
       actionLabel: "Call Dispatch Desk"
     },
     {
       icon: "ti-brand-whatsapp",
       title: "WhatsApp Dispatcher",
-      val: "+91 98765 43210",
+      val: "+91 78745 67111",
       desc: "For digital invoicing, driver documentation, or quick booking quotes.",
       actionLabel: "Message Dispatcher"
     },
@@ -65,7 +65,7 @@ export default function ContactPage() {
     {
       icon: "ti-building",
       title: "Central Administrative Desk",
-      val: "Plot 12, Heritage Zone, Jamnagar",
+      val: "Kuber Building, opposite Joggers Park Road, Park Colony, Jamnagar, Gujarat 361002",
       desc: "For face-to-face partner queries or administrative team applications.",
       actionLabel: "Get Office Location"
     }
@@ -200,7 +200,7 @@ export default function ContactPage() {
                         required
                         value={queryPhone}
                         onChange={(e) => setQueryPhone(e.target.value)}
-                        placeholder="e.g. +91 98765 43210"
+                        placeholder="e.g. +91 78745 67111"
                         className="w-full bg-bg-3 border border-gold-line/20 focus:border-gold rounded-lg py-3 px-4.5 text-xs text-text font-sans placeholder-text-3 focus:outline-none transition-colors"
                       />
                     </div>

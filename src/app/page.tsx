@@ -92,30 +92,30 @@ export default function HomePage() {
     {
       id: "sedan",
       badge: "Economy",
-      name: "Standard Sedan",
+      name: "Sedan Swift",
       desc: "Perfect for single business errands, local shopping or small family transits.",
       models: "Swift Dzire / Amaze",
-      rate: "₹12/km",
+      rate: "₹11/km",
       features: ["4 Seats", "Climate Control AC", "Mobile Charging Ports"],
       image: "/standard-sedan-white.png"
     },
     {
       id: "suv",
       badge: "Best Value",
-      name: "Premium SUV",
+      name: "SUV Ertiga",
       desc: "Robust performance and comfortable road seating for sightseeing groups.",
       models: "Ertiga / XL6",
-      rate: "₹16/km",
+      rate: "₹13/km",
       features: ["6 Seats", "Dual Zone AC", "Extended Luggage Space"],
       image: "/premium-suv-white.png"
     },
     {
       id: "luxury",
-      badge: "Luxury Accent",
-      name: "Luxury Executive",
+      badge: "Premium SUV",
+      name: "Premium SUV Innova",
       desc: "Royal protocol travel. Plush leather seats, silent cabin, and professional hospitality.",
       models: "Innova Crysta / Hycross",
-      rate: "₹22/km",
+      rate: "₹20/km",
       features: ["7 Seats", "WiFi Onboard", "VIP Captain Recliners"],
       image: "/luxury-executive-white.png"
     }
@@ -342,9 +342,13 @@ export default function HomePage() {
                   onChange={(e) => setVehicle(e.target.value)}
                   className="w-full bg-bg/40 border border-white/5 focus:border-gold rounded-lg py-2.5 pl-9 pr-10 text-xs text-text font-sans focus:outline-none transition-colors appearance-none [&>option]:bg-bg-3"
                 >
-                  <option value="sedan">Sedan (Dzire / Amaze)</option>
-                  <option value="suv">SUV (Ertiga / XL6)</option>
-                  <option value="luxury">Luxury Executive (Innova)</option>
+                  <option value="sedan">Sedan Swift (₹11/km)</option>
+                  <option value="suv">SUV Ertiga (₹13/km)</option>
+                  <option value="luxury">Premium SUV Innova (₹20/km)</option>
+                  <option value="tempo-traveller">Tempo Traveller (₹28/km)</option>
+                  <option value="urbania">Force Urbania (₹35/km)</option>
+                  <option value="minibus">Luxury Minibus (₹45/km)</option>
+                  <option value="bus-56">Premium Bus 56-Seat (₹55/km)</option>
                 </select>
                 <i className="ti ti-car absolute left-3 top-3 text-gold text-sm"></i>
                 <i className="ti ti-chevron-down absolute right-3 top-3 text-text-3 pointer-events-none text-xs"></i>
@@ -830,10 +834,10 @@ export default function HomePage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {[
-                  { icon: "ti-phone", title: "Phone Line", val: "+91 98765 43210", label: "24/7 Support" },
-                  { icon: "ti-brand-whatsapp", title: "WhatsApp Support", val: "+91 98765 43210", label: "Message Dispatcher" },
+                  { icon: "ti-phone", title: "Phone Line", val: "+91 78745 67111", label: "24/7 Support" },
+                  { icon: "ti-brand-whatsapp", title: "WhatsApp Support", val: "+91 78745 67111", label: "Message Dispatcher" },
                   { icon: "ti-mail", title: "Email support", val: "support@rajwadicab.com", label: "General Queries" },
-                  { icon: "ti-building", title: "Central Desk", val: "Plot 12, Jamnagar", label: "Heritage Office" },
+                  { icon: "ti-building", title: "Central Desk", val: "Kuber Building, opposite Joggers Park Road, Park Colony, Jamnagar, Gujarat 361002", label: "Heritage Office" },
                 ].map((c, idx) => (
                   <div key={idx} className="glass-card p-5 space-y-3.5">
                     <div className="w-8 h-8 rounded-lg bg-gold-dim border border-gold-line flex items-center justify-center text-gold">
@@ -882,7 +886,7 @@ export default function HomePage() {
                         required
                         value={contactPhone}
                         onChange={(e) => setContactPhone(e.target.value)}
-                        placeholder="e.g. +91 98765 43210"
+                        placeholder="e.g. +91 78745 67111"
                         className="w-full bg-bg-3 border border-gold-line/20 focus:border-gold rounded-lg py-3 px-4.5 text-xs text-text font-sans placeholder-text-3 focus:outline-none transition-colors"
                       />
                     </div>

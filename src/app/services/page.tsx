@@ -76,22 +76,22 @@ export default function ServicesPage() {
 
   const pricingTiers = [
     {
-      tier: "Standard Sedan",
-      base: "₹12/km",
+      tier: "Sedan Swift",
+      base: "₹11/km",
       min: "250 Km/day",
       models: "Swift Dzire / Amaze",
       amenities: ["Climate AC", "Audio Aux", "Chilled Water Bottles", "Mobile Ports"]
     },
     {
-      tier: "Premium SUV",
-      base: "₹16/km",
+      tier: "SUV Ertiga",
+      base: "₹13/km",
       min: "250 Km/day",
       models: "Ertiga / XL6",
       amenities: ["Dual AC Zone", "Spacious Boot", "Premium Sound", "Chilled Water Bottles"]
     },
     {
-      tier: "Luxury Executive",
-      base: "₹22/km",
+      tier: "Premium SUV Innova",
+      base: "₹20/km",
       min: "300 Km/day",
       models: "Innova Hycross / Crysta",
       amenities: ["Captain Seats", "VIP Comfort Suspension", "On-board WiFi", "Central AC & Mints"]

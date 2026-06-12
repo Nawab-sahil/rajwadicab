@@ -63,6 +63,6 @@ export const faqsData: FAQItem[] = [
   {
     id: "faq-12",
     question: "Can I speak with customer support?",
-    answer: "Certainly. Our dedicated customer support desk is available 24 hours a day, 7 days a week. You can reach us instantly via phone at +91 9876543210, email support@rajwadicab.com, or through our live chat system."
+    answer: "Certainly. Our dedicated customer support desk is available 24 hours a day, 7 days a week. You can reach us instantly via phone at +91 78745 67111, email support@rajwadicab.com, or through our live chat system."
   }
 ];
